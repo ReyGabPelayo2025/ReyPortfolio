@@ -172,7 +172,19 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Parallax effect for sections
+// Parallax effect for hero section
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const hero = document.querySelector('.hero');
+    
+    if (hero && scrolled < window.innerHeight) {
+        const speed = 0.5;
+        const yPos = scrolled * speed;
+        hero.style.backgroundPositionY = `${yPos}px`;
+    }
+});
+
+// Parallax effect for other sections
 window.addEventListener('scroll', () => {
     const scrolled = window.pageYOffset;
     const parallaxSections = document.querySelectorAll('[data-parallax]');
